@@ -1,7 +1,7 @@
 import pygame
 
 # Base class for game objects
-class CircleShape(pygame.sprite.Sprite):
+class BaseShape(pygame.sprite.Sprite):
     def __init__(self, x, y, radius):
         # we will be using this later
         if hasattr(self, "containers"):
@@ -21,7 +21,7 @@ class CircleShape(pygame.sprite.Sprite):
         # sub-classes must override
         pass
 
-    def collision(self, circleShape):
-        distance = self.position.distance_to(circleShape.position)
+    def collision(self, BaseShape):
+        distance = self.position.distance_to(BaseShape.position)
 
-        return distance <= self.radius + circleShape.radius
+        return distance <= self.radius + BaseShape.radius
