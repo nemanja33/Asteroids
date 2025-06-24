@@ -19,13 +19,13 @@ class Shield(pygame.sprite.Sprite):
         )
         self.rect = self.image.get_rect(center=(randint(5, SCREEN_WIDTH - 5), -15))
         
-    def get_shield(self):
+    def get_amout(self):
         return self.amount
 
-    def increase_shield(self, x):
+    def increase_amount(self, x):
         self.amount += x
         
-    def decrease_shield(self, x):
+    def decrease_amount(self, x):
         self.amount -= x
         
     def update(self, dt):
